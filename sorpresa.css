@@ -1,0 +1,223 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fbd3e9, #bbd2ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    color: #5e548e;
+    margin-bottom: 20px;
+}
+
+.hint {
+    margin-top: 20px;
+    color: #7a6c9d;
+    font-size: 14px;
+}
+
+.envelope {
+    width: 280px;
+    height: 180px;
+    background: #fff;
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.6s ease;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #f8c8dc;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 150px;
+    background: white;
+    top: 15px;
+    left: 5%;
+    border-radius: 8px;
+    padding: 15px;
+    box-sizing: border-box;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+    overflow-y: auto;
+}
+
+.letter p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+}
+.envelope {
+    width: 280px;
+    height: 180px;
+    background: #fff;
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.6s ease;
+    margin: 0% auto;
+    animation: heartbeat 2s infinite;
+}
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    opacity: 1;
+    transform: translateY(-40px);
+}
+
+.background-hearts::before {
+    content: "💗 💕 💖 💞 💓";
+    position: absolute;
+    font-size: 30px;
+    animation: floatHearts 15s linear infinite;
+    opacity: 0.4;
+}
+
+@keyframes floatHearts {
+    0% {
+        transform: translateY(100vh);
+    }
+    100% {
+        transform: translateY(-100vh);
+    }
+}
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.05);
+    }
+    40% {
+        transform: scale(0.98);
+    }
+    60% {
+        transform: scale(1.06);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    text-decoration: none;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(6px);
+
+    color: #5e548e;
+    padding: 8px 14px;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: #edd3de;
+    color: #eb5694;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.background-decor {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+.hearts::before {
+    content: "💗 💕 💗 💞💗 💞💗💗 💕 💗 💞💗 💞💗💗 💕 💗 💞💗 💞💗💗 💕 💗 💞💗 💞💗💗 💕 💗 💞💗 💞 ";
+    position: absolute;
+    font-size: 28px;
+    animation: floatHearts 18s linear infinite;
+    opacity: 0.25;
+}
+
+
+.background-decor {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+.hearts::before {
+    content: "💗 💕 💖 💞 💓 💘 💝 💕 💗 💞";
+    position: absolute;
+    font-size: 28px;
+    animation: floatDecor 20s linear infinite;
+    animation-delay: 0s;
+    opacity: 0.25;
+}
+
+.flowers::before {
+    content: "🌸 🌷 🌹 🌺 🌼 🌸 🌷 🌺 🌸 🌼";
+    position: absolute;
+    font-size: 24px;
+    animation: floatDecor 20s linear infinite;
+    animation-delay: -10s;
+    opacity: 0.35;
+}
+
+@keyframes floatDecor {
+    0% {
+        transform: translateY(100vh) translateX(0);
+    }
+    50% {
+        transform: translateY(50vh) translateX(30px);
+    }
+    100% {
+        transform: translateY(-120vh) translateX(0);
+    }
+}
